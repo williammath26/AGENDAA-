@@ -35,7 +35,7 @@ async function Conteudo() {
           <Link
             key={p.id}
             href={`/painel/equipe/${p.id}`}
-            className={`border rounded-lg p-4 flex items-center justify-between hover:border-foreground ${p.ativo ? "" : "opacity-60"}`}
+            className={`rounded-xl border bg-card p-4 flex items-center justify-between hover:border-primary ${p.ativo ? "" : "opacity-60"}`}
           >
             <div>
               <b>{p.nome}</b>
@@ -55,8 +55,8 @@ export default function EquipePage() {
   return (
     <main className="flex-1 w-full max-w-3xl mx-auto p-6 flex flex-col gap-6">
       <div>
-        <Link href="/painel" className="text-sm underline">← Voltar ao painel</Link>
-        <h1 className="text-2xl font-bold mt-2">Equipe e horários</h1>
+        <Link href="/painel" className="link-voltar">← Voltar ao painel</Link>
+        <h1 className="text-4xl font-semibold mt-2">Equipe e horários</h1>
         <p className="text-muted-foreground">Quem atende, o que faz e quando.</p>
       </div>
       <Suspense fallback={<p>Carregando...</p>}>

@@ -76,14 +76,14 @@ async function Painel() {
     <main className="flex-1 w-full max-w-3xl mx-auto p-6 flex flex-col gap-6">
       <div className="flex flex-col gap-3">
         <div>
-          <h1 className="text-2xl font-bold">{negocio.nome}</h1>
+          <h1 className="text-4xl font-semibold">{negocio.nome}</h1>
           <p className="text-muted-foreground">{cap(rotuloDia(hoje))}</p>
         </div>
         <CopiarLink slug={negocio.slug} />
       </div>
 
       {faltam.length > 0 && (
-        <div className="border rounded-lg p-4 flex flex-col gap-2">
+        <div className="rounded-xl border bg-card p-4 flex flex-col gap-2">
           <b>Falta pouco para o seu link receber agendamentos</b>
           {passos.map((p) => (
             <div key={p.texto} className="text-sm flex items-center gap-2">
@@ -91,7 +91,7 @@ async function Painel() {
               {p.ok ? (
                 <span className="text-muted-foreground line-through">{p.texto}</span>
               ) : (
-                <Link href={p.href} className="underline">{p.texto}</Link>
+                <Link href={p.href} className="link-acao">{p.texto}</Link>
               )}
             </div>
           ))}
@@ -100,26 +100,26 @@ async function Painel() {
 
       {/* Resumo de hoje */}
       <div className="grid gap-3 sm:grid-cols-3">
-        <div className="border rounded-lg p-4">
+        <div className="rounded-xl border bg-card p-4">
           <span className="text-sm text-muted-foreground">Hoje</span>
-          <b className="block text-2xl">{doDia.length}</b>
+          <b className="block font-serif text-4xl text-primary">{doDia.length}</b>
           <span className="text-sm text-muted-foreground">
             {aAtender > 0 ? `${aAtender} ainda por atender` : "nenhum por atender"}
           </span>
         </div>
-        <div className="border rounded-lg p-4">
+        <div className="rounded-xl border bg-card p-4">
           <span className="text-sm text-muted-foreground">Faturamento previsto hoje</span>
-          <b className="block text-2xl">{brl(previsto)}</b>
+          <b className="block font-serif text-4xl text-primary">{brl(previsto)}</b>
         </div>
-        <div className="border rounded-lg p-4">
+        <div className="rounded-xl border bg-card p-4">
           <span className="text-sm text-muted-foreground">Próximos 7 dias</span>
-          <b className="block text-2xl">{proximos7}</b>
+          <b className="block font-serif text-4xl text-primary">{proximos7}</b>
           <span className="text-sm text-muted-foreground">agendamentos</span>
         </div>
       </div>
 
       {/* Próximo cliente */}
-      <div className="border rounded-lg p-4">
+      <div className="rounded-xl border bg-card p-4">
         <span className="text-sm text-muted-foreground">
           {proximo && new Date(proximo.inicio).getTime() <= agora ? "Em atendimento agora" : "Próximo cliente"}
         </span>
@@ -136,10 +136,10 @@ async function Painel() {
       </div>
 
       {/* Agenda de hoje */}
-      <div className="border rounded-lg p-4 flex flex-col gap-3">
+      <div className="rounded-xl border bg-card p-4 flex flex-col gap-3">
         <div className="flex items-center justify-between">
           <b>Agenda de hoje</b>
-          <Link href={`/painel/agenda?dia=${hoje}`} className="text-sm underline">Abrir agenda →</Link>
+          <Link href={`/painel/agenda?dia=${hoje}`} className="link-acao">Abrir agenda →</Link>
         </div>
         {doDia.length === 0 && <p className="text-muted-foreground text-sm">Sem agendamentos para hoje.</p>}
         {doDia.map((a) => (
@@ -159,12 +159,12 @@ async function Painel() {
       <div className="grid gap-3 sm:grid-cols-2">
         {atalhos.map((s) =>
           s.href ? (
-            <Link key={s.titulo} href={s.href} className="border rounded-lg p-4 hover:border-foreground">
+            <Link key={s.titulo} href={s.href} className="rounded-xl border bg-card p-4 hover:border-primary">
               <b>{s.titulo}</b>
               <p className="text-sm text-muted-foreground">{s.texto}</p>
             </Link>
           ) : (
-            <div key={s.titulo} className="border rounded-lg p-4 opacity-70">
+            <div key={s.titulo} className="rounded-xl border bg-card p-4 opacity-70">
               <b>{s.titulo}</b>
               <p className="text-sm text-muted-foreground">Em construção</p>
             </div>

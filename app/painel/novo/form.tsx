@@ -5,7 +5,7 @@ import { criarNegocio } from "./actions";
 
 const campo = "border rounded-md p-2 bg-background w-full";
 
-export default function FormNegocio() {
+export default function FormNegocio({ nomeInicial = "" }: { nomeInicial?: string }) {
   const [estado, acao, pendente] = useActionState(criarNegocio, undefined);
   const v = estado?.valores ?? {};
 
@@ -13,7 +13,7 @@ export default function FormNegocio() {
     <form action={acao} className="flex flex-col gap-4 max-w-md">
       <label className="flex flex-col gap-1 text-sm">
         Nome do negócio
-        <input name="nome" required defaultValue={v.nome} placeholder="Barbearia Navalha" className={campo} />
+        <input name="nome" required defaultValue={v.nome ?? nomeInicial} placeholder="Barbearia Navalha" className={campo} />
       </label>
 
       <label className="flex flex-col gap-1 text-sm">
@@ -46,7 +46,7 @@ export default function FormNegocio() {
       <button
         type="submit"
         disabled={pendente}
-        className="rounded-md bg-foreground text-background p-2 disabled:opacity-60"
+        className="btn btn-primary p-2 disabled:opacity-60"
       >
         {pendente ? "Salvando..." : "Criar meu negócio"}
       </button>

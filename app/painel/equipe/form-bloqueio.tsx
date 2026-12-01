@@ -51,7 +51,7 @@ export default function FormBloqueio({ profissionalId }: { profissionalId: strin
       {estado?.ok && !estado.aviso && <p className="text-sm">Bloqueio criado ✓</p>}
       {estado?.aviso && <p className="text-sm text-amber-500">{estado.aviso}</p>}
 
-      <button type="submit" disabled={pendente} className="rounded-md border px-4 py-2 self-start disabled:opacity-60">
+      <button type="submit" disabled={pendente} className="btn btn-outline self-start disabled:opacity-60">
         {pendente ? "Salvando..." : "Bloquear período"}
       </button>
     </form>

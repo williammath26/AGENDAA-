@@ -28,12 +28,12 @@ export default function FormSalvarTudo({
     <form action={acao} onChange={() => setSujo(true)} className="flex flex-col gap-6">
       <input type="hidden" name="id" value={profissionalId} />
       {children}
-      <div className="sticky bottom-0 -mx-6 px-6 py-3 bg-background border-t flex items-center justify-between gap-3">
+      <div className="sticky bottom-16 md:bottom-0 -mx-6 px-6 py-3 bg-background border-t flex items-center justify-between gap-3">
         {mensagem}
         <button
           type="submit"
           disabled={pendente}
-          className="rounded-md bg-foreground text-background px-5 py-2 disabled:opacity-60"
+          className="btn btn-primary px-5 py-2 disabled:opacity-60"
         >
           {pendente ? "Salvando..." : "Salvar tudo"}
         </button>

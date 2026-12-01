@@ -11,7 +11,7 @@ export default function FormNovoServico() {
   const v = estado?.valores ?? {};
 
   return (
-    <form action={acao} className="border rounded-lg p-4 flex flex-col gap-3">
+    <form action={acao} className="rounded-xl border bg-card p-4 flex flex-col gap-3">
       <b>Novo serviço</b>
       <div className="grid gap-2 sm:grid-cols-[1fr_auto_auto_auto] items-end">
         <label className="flex flex-col gap-1 text-sm">
@@ -30,7 +30,7 @@ export default function FormNovoServico() {
           Preço (R$)
           <input name="preco" required inputMode="decimal" defaultValue={v.preco} placeholder="45,00" className={campo} />
         </label>
-        <button type="submit" disabled={pendente} className="rounded-md bg-foreground text-background px-4 py-2 disabled:opacity-60">
+        <button type="submit" disabled={pendente} className="btn btn-primary px-4 py-2 disabled:opacity-60">
           {pendente ? "Salvando..." : "Adicionar"}
         </button>
       </div>

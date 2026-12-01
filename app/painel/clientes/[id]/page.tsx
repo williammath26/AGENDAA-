@@ -46,7 +46,7 @@ async function Conteudo({ params }: { params: Promise<{ id: string }> }) {
     <>
       <div className="flex flex-col gap-3">
         <div>
-          <h1 className="text-2xl font-bold">{cliente.nome}</h1>
+          <h1 className="text-4xl font-semibold">{cliente.nome}</h1>
           <p className="text-muted-foreground">
             {cliente.whatsapp} · cliente desde {dataBR(cliente.criado_em, fuso)}
           </p>
@@ -55,28 +55,28 @@ async function Conteudo({ params }: { params: Promise<{ id: string }> }) {
           href={linkWhatsapp(cliente.whatsapp)}
           target="_blank"
           rel="noreferrer"
-          className="border rounded-md px-4 py-2 text-sm self-start"
+          className="btn btn-outline btn-sm self-start"
         >
           Chamar no WhatsApp ↗
         </a>
       </div>
 
       <div className="grid gap-3 sm:grid-cols-3">
-        <div className="border rounded-lg p-4">
+        <div className="rounded-xl border bg-card p-4">
           <span className="text-sm text-muted-foreground">Visitas</span>
-          <b className="block text-2xl">{cliente.visitas}</b>
+          <b className="block font-serif text-4xl text-primary">{cliente.visitas}</b>
         </div>
-        <div className="border rounded-lg p-4">
+        <div className="rounded-xl border bg-card p-4">
           <span className="text-sm text-muted-foreground">Faltas</span>
-          <b className="block text-2xl">{cliente.faltas}</b>
+          <b className="block font-serif text-4xl text-primary">{cliente.faltas}</b>
         </div>
-        <div className="border rounded-lg p-4">
+        <div className="rounded-xl border bg-card p-4">
           <span className="text-sm text-muted-foreground">Total gasto</span>
-          <b className="block text-2xl">{brl(Number(cliente.gasto_centavos))}</b>
+          <b className="block font-serif text-4xl text-primary">{brl(Number(cliente.gasto_centavos))}</b>
         </div>
       </div>
 
-      <div className="border rounded-lg p-4 flex flex-col gap-3">
+      <div className="rounded-xl border bg-card p-4 flex flex-col gap-3">
         <b>Histórico ({plural(historico.length, "agendamento", "agendamentos")})</b>
         {historico.length === 0 && <p className="text-sm text-muted-foreground">Nenhum agendamento.</p>}
         {historico.map((h) => (
@@ -101,7 +101,7 @@ async function Conteudo({ params }: { params: Promise<{ id: string }> }) {
 export default function ClientePage({ params }: { params: Promise<{ id: string }> }) {
   return (
     <main className="flex-1 w-full max-w-3xl mx-auto p-6 flex flex-col gap-6">
-      <Link href="/painel/clientes" className="text-sm underline">← Voltar aos clientes</Link>
+      <Link href="/painel/clientes" className="link-voltar">← Voltar aos clientes</Link>
       <Suspense fallback={<p>Carregando...</p>}>
         <Conteudo params={params} />
       </Suspense>

@@ -66,8 +66,8 @@ async function Conteudo({ searchParams }: { searchParams: Promise<Busca> }) {
           placeholder="Buscar por nome ou WhatsApp"
           className="border rounded-md p-2 bg-background flex-1 min-w-48"
         />
-        <button type="submit" className="border rounded-md px-4 py-2">Buscar</button>
-        {termo && <Link href="/painel/clientes" className="border rounded-md px-4 py-2">Limpar</Link>}
+        <button type="submit" className="btn btn-outline">Buscar</button>
+        {termo && <Link href="/painel/clientes" className="btn btn-outline">Limpar</Link>}
       </Form>
 
       <div className="flex flex-wrap items-center justify-between gap-2 text-sm">
@@ -76,10 +76,10 @@ async function Conteudo({ searchParams }: { searchParams: Promise<Busca> }) {
           {termo && ` para "${termo}"`}
         </span>
         <span className="flex gap-3">
-          <Link href={link("recentes")} className={ordem === "recentes" ? "font-bold underline" : "underline"}>
+          <Link href={link("recentes")} className={ordem === "recentes" ? "text-primary font-semibold" : "text-muted-foreground hover:text-primary"}>
             Mais recentes
           </Link>
-          <Link href={link("nome")} className={ordem === "nome" ? "font-bold underline" : "underline"}>
+          <Link href={link("nome")} className={ordem === "nome" ? "text-primary font-semibold" : "text-muted-foreground hover:text-primary"}>
             A–Z
           </Link>
         </span>
@@ -98,7 +98,7 @@ async function Conteudo({ searchParams }: { searchParams: Promise<Busca> }) {
           <Link
             key={c.id}
             href={`/painel/clientes/${c.id}`}
-            className="border rounded-lg p-4 flex flex-wrap items-center justify-between gap-2 hover:border-foreground"
+            className="rounded-xl border bg-card p-4 flex flex-wrap items-center justify-between gap-2 hover:border-primary"
           >
             <div>
               <b>{c.nome}</b>
@@ -128,8 +128,8 @@ export default function ClientesPage({ searchParams }: { searchParams: Promise<B
   return (
     <main className="flex-1 w-full max-w-3xl mx-auto p-6 flex flex-col gap-6">
       <div>
-        <Link href="/painel" className="text-sm underline">← Voltar ao painel</Link>
-        <h1 className="text-2xl font-bold mt-2">Clientes</h1>
+        <Link href="/painel" className="link-voltar">← Voltar ao painel</Link>
+        <h1 className="text-4xl font-semibold mt-2">Clientes</h1>
         <p className="text-muted-foreground">Quem já agendou com você.</p>
       </div>
       <Suspense fallback={<p>Carregando...</p>}>

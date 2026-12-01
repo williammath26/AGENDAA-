@@ -1,0 +1,29 @@
+
+/* ===== Animações da página do cliente (adicione no FIM do app/globals.css) ===== */
+
+@keyframes tracar {
+  to { stroke-dashoffset: 0; }
+}
+@keyframes pulso-anel {
+  0%   { transform: scale(0.9); opacity: 0.7; }
+  100% { transform: scale(1.7); opacity: 0; }
+}
+
+.anim-traco-circulo {
+  stroke-dasharray: 190;
+  stroke-dashoffset: 190;
+  animation: tracar 0.8s ease-out forwards;
+}
+.anim-traco {
+  stroke-dasharray: 40;
+  stroke-dashoffset: 40;
+  animation: tracar 0.5s 0.55s ease-out forwards;
+}
+.anim-anel {
+  animation: pulso-anel 1.6s ease-out 2;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .anim-traco-circulo, .anim-traco { animation: none !important; stroke-dashoffset: 0; }
+  .anim-anel { animation: none !important; opacity: 0; }
+}

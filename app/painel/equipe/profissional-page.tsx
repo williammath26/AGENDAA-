@@ -11,7 +11,7 @@ import { dataDe, horaDe, somarDias } from "../../agenda/util";
 type Intervalo = { dia_semana: number; inicio: string; fim: string };
 
 const campo = "border rounded-md p-2 bg-background";
-const cartao = "border rounded-lg p-4 flex flex-col gap-3";
+const cartao = "rounded-xl border bg-card p-4 flex flex-col gap-3";
 
 async function Conteudo({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
@@ -95,7 +95,7 @@ async function Conteudo({ params }: { params: Promise<{ id: string }> }) {
           <b>Serviços que realiza</b>
           {(servicos ?? []).length === 0 ? (
             <p className="text-sm text-muted-foreground">
-              Nenhum serviço ativo. <Link href="/painel/servicos" className="underline">Cadastre serviços primeiro</Link>.
+              Nenhum serviço ativo. <Link href="/painel/servicos" className="link-acao">Cadastre serviços primeiro</Link>.
             </p>
           ) : (
             <div className="grid gap-2 sm:grid-cols-2">
@@ -154,7 +154,7 @@ async function Conteudo({ params }: { params: Promise<{ id: string }> }) {
                 <form action={removerBloqueio}>
                   <input type="hidden" name="id" value={b.id} />
                   <input type="hidden" name="profissional" value={pro.id} />
-                  <button type="submit" className="underline text-red-500">Remover</button>
+                  <button type="submit" className="btn btn-danger btn-sm">Remover</button>
                 </form>
               </div>
             ))}
@@ -169,8 +169,8 @@ export default function ProfissionalPage({ params }: { params: Promise<{ id: str
   return (
     <main className="flex-1 w-full max-w-3xl mx-auto p-6 flex flex-col gap-6">
       <div>
-        <Link href="/painel/equipe" className="text-sm underline">← Voltar à equipe</Link>
-        <h1 className="text-2xl font-bold mt-2">Configurar atendimento</h1>
+        <Link href="/painel/equipe" className="link-voltar">← Voltar à equipe</Link>
+        <h1 className="text-4xl font-semibold mt-2">Configurar atendimento</h1>
       </div>
       <Suspense fallback={<p>Carregando...</p>}>
         <Conteudo params={params} />

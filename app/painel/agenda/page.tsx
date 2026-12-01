@@ -87,9 +87,9 @@ async function Conteudo({ searchParams }: { searchParams: Promise<Busca> }) {
   return (
     <>
       <div className="flex flex-wrap items-center gap-2">
-        <Link href={base(somarDias(dia, -1))} className="border rounded-md px-3 py-2 text-sm">← Anterior</Link>
-        <Link href={base(hoje)} className="border rounded-md px-3 py-2 text-sm">Hoje</Link>
-        <Link href={base(somarDias(dia, 1))} className="border rounded-md px-3 py-2 text-sm">Próximo →</Link>
+        <Link href={base(somarDias(dia, -1))} className="btn btn-outline btn-sm">← Anterior</Link>
+        <Link href={base(hoje)} className="btn btn-outline btn-sm">Hoje</Link>
+        <Link href={base(somarDias(dia, 1))} className="btn btn-outline btn-sm">Próximo →</Link>
         <b className="ml-2">{cap(rotuloDia(dia))}</b>
       </div>
 
@@ -99,7 +99,7 @@ async function Conteudo({ searchParams }: { searchParams: Promise<Busca> }) {
           <Link
             key={d}
             href={base(d)}
-            className={`border rounded-md px-3 py-2 text-sm flex flex-col items-center min-w-16 ${d === dia ? "bg-foreground text-background" : ""}`}
+            className={`rounded-xl border px-3 py-2 text-sm flex flex-col items-center min-w-16 transition-colors hover:border-primary ${d === dia ? "bg-primary text-primary-foreground font-medium hover:opacity-90" : ""}`}
           >
             <span>{rotuloCurto(d)}</span>
             <b>{contagem[d] ? contagem[d] : "–"}</b>
@@ -109,41 +109,41 @@ async function Conteudo({ searchParams }: { searchParams: Promise<Busca> }) {
 
       {!modoPro && (
         <div className="grid grid-cols-2 gap-3">
-          <div className="border rounded-lg p-4">
+          <div className="rounded-xl border bg-card p-4">
             <span className="text-sm text-muted-foreground">Agendamentos</span>
-            <b className="block text-2xl">{validos.length}</b>
+            <b className="block font-serif text-4xl text-primary">{validos.length}</b>
           </div>
-          <div className="border rounded-lg p-4">
+          <div className="rounded-xl border bg-card p-4">
             <span className="text-sm text-muted-foreground">Faturamento previsto</span>
-            <b className="block text-2xl">{brl(previsto)}</b>
+            <b className="block font-serif text-4xl text-primary">{brl(previsto)}</b>
           </div>
         </div>
       )}
 
       {validos.length === 0 && proximoComAgenda && (
-        <div className="border rounded-lg p-4 flex flex-wrap items-center justify-between gap-2">
+        <div className="rounded-xl border bg-card p-4 flex flex-wrap items-center justify-between gap-2">
           <span>
             Nada marcado para este dia. Próximos agendamentos:{" "}
             <b>{cap(rotuloDia(proximoComAgenda))}</b> ({contagem[proximoComAgenda]})
           </span>
-          <Link href={base(proximoComAgenda)} className="underline text-sm">Ver este dia →</Link>
+          <Link href={base(proximoComAgenda)} className="link-acao">Ver este dia →</Link>
         </div>
       )}
 
       {secoes.length === 0 && (
         <p className="text-muted-foreground">
-          Nenhum profissional cadastrado. <Link href="/painel/equipe" className="underline">Cadastre a equipe</Link>.
+          Nenhum profissional cadastrado. <Link href="/painel/equipe" className="link-acao">Cadastre a equipe</Link>.
         </p>
       )}
 
       {secoes.map((p) => {
         const deles = lista.filter((a) => a.profissional_id === p.id && !(modoPro && a.status === "cancelado"));
         return (
-          <section key={p.id} className="border rounded-lg p-4 flex flex-col gap-3">
+          <section key={p.id} className="rounded-xl border bg-card p-4 flex flex-col gap-3">
             <div className="flex items-center justify-between gap-2">
               <b className={modoPro ? "text-2xl" : "text-lg"}>{p.nome}</b>
               {!modoPro && (
-                <Link href={`/painel/agenda?dia=${dia}&pro=${p.id}`} className="text-sm underline">
+                <Link href={`/painel/agenda?dia=${dia}&pro=${p.id}`} className="link-acao">
                   Mostrar ao profissional →
                 </Link>
               )}
@@ -166,7 +166,7 @@ async function Conteudo({ searchParams }: { searchParams: Promise<Busca> }) {
                         {a.clientes?.whatsapp && (
                           <>
                             {" · "}
-                            <a href={linkWhatsapp(a.clientes.whatsapp)} target="_blank" rel="noreferrer" className="underline">
+                            <a href={linkWhatsapp(a.clientes.whatsapp)} target="_blank" rel="noreferrer" className="link-acao">
                               {a.clientes.whatsapp}
                             </a>
                           </>
@@ -182,9 +182,9 @@ async function Conteudo({ searchParams }: { searchParams: Promise<Busca> }) {
                     {a.status === "agendado" && (
                       <form action={mudarStatus} className="flex gap-2">
                         <input type="hidden" name="id" value={a.id} />
-                        <button name="status" value="concluido" className="border rounded-md px-3 py-1 text-sm">Concluir</button>
-                        <button name="status" value="faltou" className="border rounded-md px-3 py-1 text-sm">Faltou</button>
-                        <button name="status" value="cancelado" className="border rounded-md px-3 py-1 text-sm text-red-500">Cancelar</button>
+                        <button name="status" value="concluido" className="btn btn-outline btn-sm">Concluir</button>
+                        <button name="status" value="faltou" className="btn btn-outline btn-sm">Faltou</button>
+                        <button name="status" value="cancelado" className="btn btn-danger btn-sm">Cancelar</button>
                       </form>
                     )}
                   </div>
@@ -202,8 +202,8 @@ export default function AgendaPage({ searchParams }: { searchParams: Promise<Bus
   return (
     <main className="flex-1 w-full max-w-3xl mx-auto p-6 flex flex-col gap-6">
       <div>
-        <Link href="/painel" className="text-sm underline">← Voltar ao painel</Link>
-        <h1 className="text-2xl font-bold mt-2">Agenda</h1>
+        <Link href="/painel" className="link-voltar">← Voltar ao painel</Link>
+        <h1 className="text-4xl font-semibold mt-2">Agenda</h1>
       </div>
       <Suspense fallback={<p>Carregando...</p>}>
         <Conteudo searchParams={searchParams} />

@@ -24,10 +24,10 @@ export default function CopiarLink({ slug }: { slug: string }) {
     <div className="flex flex-col gap-2">
       <code className="text-sm break-all">{base}/{slug}</code>
       <div className="flex flex-wrap gap-2">
-        <a href={`/${slug}`} target="_blank" rel="noreferrer" className="border rounded-md px-3 py-2 text-sm">
+        <a href={`/${slug}`} target="_blank" rel="noreferrer" className="btn btn-outline btn-sm">
           Abrir página do cliente ↗
         </a>
-        <button onClick={copiar} className="border rounded-md px-3 py-2 text-sm">
+        <button onClick={copiar} className="btn btn-outline btn-sm">
           {copiado ? "Link copiado ✓" : "Copiar link"}
         </button>
       </div>

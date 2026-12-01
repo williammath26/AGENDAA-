@@ -1,32 +1,34 @@
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
+import Link from "next/link";
+import { Mail } from "lucide-react";
 
 export default function Page() {
   return (
-    <div className="flex min-h-svh w-full items-center justify-center p-6 md:p-10">
-      <div className="w-full max-w-sm">
-        <div className="flex flex-col gap-6">
-          <Card>
-            <CardHeader>
-              <CardTitle className="text-2xl">
-                Thank you for signing up!
-              </CardTitle>
-              <CardDescription>Check your email to confirm</CardDescription>
-            </CardHeader>
-            <CardContent>
-              <p className="text-sm text-muted-foreground">
-                You&apos;ve successfully signed up. Please check your email to
-                confirm your account before signing in.
-              </p>
-            </CardContent>
-          </Card>
-        </div>
+    <div className="flex flex-col items-center gap-6 text-center">
+      <div className="anim-subir relative grid h-24 w-24 place-items-center">
+        <span
+          className="absolute inset-0 animate-ping rounded-full"
+          style={{ background: "hsl(var(--primary) / 0.2)" }}
+        />
+        <span className="relative grid h-20 w-20 place-items-center rounded-full border bg-card text-primary">
+          <Mail size={32} />
+        </span>
       </div>
+
+      <div className="anim-subir" style={{ "--atraso": "120ms" } as React.CSSProperties}>
+        <h1 className="text-5xl font-semibold">Verifique seu e-mail</h1>
+        <p className="mt-3 text-muted-foreground">
+          Enviamos um link de confirmação para o seu e-mail. Clique nele para ativar a conta e depois entre
+          para cadastrar sua empresa.
+        </p>
+      </div>
+
+      <Link
+        href="/auth/login"
+        className="btn btn-outline anim-subir"
+        style={{ "--atraso": "240ms" } as React.CSSProperties}
+      >
+        Ir para o login
+      </Link>
     </div>
   );
 }

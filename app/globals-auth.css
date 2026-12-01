@@ -1,0 +1,55 @@
+
+/* ===== Animações e detalhes das telas de entrada (adicione no FIM do app/globals.css) ===== */
+
+@keyframes subir {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes flutuar {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50%      { transform: translate3d(36px, -28px, 0) scale(1.1); }
+}
+@keyframes cartao-ciclo {
+  0%       { opacity: 0; transform: translateY(16px) scale(0.97); }
+  7%, 72%  { opacity: 1; transform: none; }
+  82%, 100%{ opacity: 0; transform: translateY(-8px) scale(0.98); }
+}
+@keyframes brilho {
+  0%   { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+.anim-subir {
+  animation: subir 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+  animation-delay: var(--atraso, 0ms);
+}
+.anim-flutuar {
+  animation: flutuar 14s ease-in-out infinite;
+}
+.anim-cartao {
+  animation: cartao-ciclo 10s ease-in-out infinite backwards;
+}
+.texto-ouro {
+  background: linear-gradient(110deg, hsl(43 50% 57%) 25%, hsl(45 85% 82%) 45%, hsl(43 50% 57%) 65%);
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: brilho 7s linear infinite;
+}
+
+/* Quem prefere menos movimento no sistema vê tudo parado */
+@media (prefers-reduced-motion: reduce) {
+  .anim-subir, .anim-flutuar, .anim-cartao, .texto-ouro, .animate-ping {
+    animation: none !important;
+  }
+}
+
+/* Preenchimento automático do navegador no tema escuro */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus {
+  -webkit-box-shadow: 0 0 0 1000px hsl(var(--card)) inset;
+  -webkit-text-fill-color: hsl(var(--foreground));
+  caret-color: hsl(var(--primary));
+}
